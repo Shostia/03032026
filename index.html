@@ -1,184 +1,281 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<title>Опитування про робототехніку</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
-    padding: 20px;
-  }
-  form {
-    max-width: 700px;
-    margin: auto;
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  }
-  p {
-    font-weight: bold;
-    margin-top: 20px;
-  }
-  .option {
-    display: block;
-    padding: 12px 15px;
-    margin: 8px 0;
-    border: 2px solid #0077cc;
-    border-radius: 8px;
-    background: #e6f0ff;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .option:hover {
-    background: #cce0ff;
-    transform: scale(1.02);
-  }
-  input[type="radio"] {
-    display: none;
-  }
-  input[type="radio"]:checked + label {
-    background: #0077cc;
-    color: white;
-    border-color: #005fa3;
-  }
-  button {
-    margin-top: 20px;
-    padding: 12px 20px;
-    font-size: 16px;
-    background: #0077cc;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-  button:hover {
-    background: #005fa3;
-  }
-  #results {
-    max-width: 700px;
-    margin: 20px auto;
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  }
-  canvas {
-    margin-top: 15px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Опитування про робототехніку</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f5f5f5;
+      padding:20px;
+    }
+    form, #resultsWrap{
+      max-width:700px;
+      margin: 0 auto;
+      background:#fff;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    p{
+      font-weight:bold;
+      margin-top:20px;
+    }
+    .option{
+      display:block;
+      padding:12px 15px;
+      margin:8px 0;
+      border:2px solid #0077cc;
+      border-radius:8px;
+      background:#e6f0ff;
+      cursor:pointer;
+      transition: all .2s ease;
+      user-select:none;
+    }
+    .option:hover{
+      background:#cce0ff;
+      transform:scale(1.02);
+    }
+    input[type="radio"]{ display:none; }
+    input[type="radio"]:checked + label{
+      background:#0077cc;
+      color:#fff;
+      border-color:#005fa3;
+    }
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+    button{
+      padding:12px 20px;
+      font-size:16px;
+      background:#0077cc;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition:background .2s ease;
+    }
+    button:hover{ background:#005fa3; }
+    button:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+    }
+    #resultsWrap{ margin-top:20px; display:none; }
+    .hint{
+      margin-top:10px;
+      color:#444;
+      font-size:14px;
+      line-height:1.4;
+    }
+    canvas{ margin-top:15px; }
+    .topNote{
+      max-width:700px;
+      margin:0 auto 12px auto;
+      color:#333;
+      font-size:14px;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="topNote">
+    Заповніть опитування та натисніть <b>«Відправити»</b>. Результати з’являться після натискання <b>«Показати результати»</b>.
+  </div>
 
-<form id="surveyForm">
-  <p>1. Як би ви охарактеризували своє ставлення до робототехніки в школі?</p>
-  <input type="radio" id="q1a" name="q1" value="Активно впроваджую">
-  <label class="option" for="q1a">Я активно впроваджую робототехніку у свої уроки</label>
+  <form id="surveyForm" autocomplete="off">
+    <p>1. Як би ви охарактеризували своє ставлення до робототехніки в школі?</p>
+    <input type="radio" id="q1a" name="q1" value="Активно впроваджую">
+    <label class="option" for="q1a">Я активно впроваджую робототехніку у свої уроки</label>
 
-  <input type="radio" id="q1b" name="q1" value="Цікавить, але ще не почав">
-  <label class="option" for="q1b">Мене цікавить, але ще не почала/почав</label>
+    <input type="radio" id="q1b" name="q1" value="Цікавить, але ще не почав">
+    <label class="option" for="q1b">Мене цікавить, але ще не почала/почав</label>
 
-  <input type="radio" id="q1c" name="q1" value="Нейтральне">
-  <label class="option" for="q1c">Нейтральне ставлення — робота без особливого акценту</label>
+    <input type="radio" id="q1c" name="q1" value="Нейтральне">
+    <label class="option" for="q1c">Нейтральне ставлення — робота без особливого акценту</label>
 
-  <input type="radio" id="q1d" name="q1" value="Негативно">
-  <label class="option" for="q1d">Негативно ставлюся — вважаю це марною темою</label>
+    <input type="radio" id="q1d" name="q1" value="Негативно">
+    <label class="option" for="q1d">Негативно ставлюся — вважаю це марною темою</label>
 
-  <p>2. Якщо б у вас була можливість вибору, ви б робили робототехніку:</p>
-  <input type="radio" id="q2a" name="q2" value="Обов'язково">
-  <label class="option" for="q2a">Обов’язковим елементом навчальної програми</label>
+    <p>2. Якщо б у вас була можливість вибору, ви б робили робототехніку:</p>
+    <input type="radio" id="q2a" name="q2" value="Обов'язково">
+    <label class="option" for="q2a">Обов’язковим елементом навчальної програми</label>
 
-  <input type="radio" id="q2b" name="q2" value="Факультатив">
-  <label class="option" for="q2b">Лише факультативним гуртком</label>
+    <input type="radio" id="q2b" name="q2" value="Факультатив">
+    <label class="option" for="q2b">Лише факультативним гуртком</label>
 
-  <input type="radio" id="q2c" name="q2" value="Тільки для зацікавлених">
-  <label class="option" for="q2c">Лише для зацікавлених учнів</label>
+    <input type="radio" id="q2c" name="q2" value="Тільки для зацікавлених">
+    <label class="option" for="q2c">Лише для зацікавлених учнів</label>
 
-  <input type="radio" id="q2d" name="q2" value="Не робив би">
-  <label class="option" for="q2d">Не робила/не робив би взагалі</label>
+    <input type="radio" id="q2d" name="q2" value="Не робив би">
+    <label class="option" for="q2d">Не робила/не робив би взагалі</label>
 
-  <p>3. Що, на вашу думку, більше відштовхує вчителів від робототехніки?</p>
-  <input type="radio" id="q3a" name="q3" value="Ресурси">
-  <label class="option" for="q3a">Складність у підготовці та ресурсах</label>
+    <p>3. Що, на вашу думку, більше відштовхує вчителів від робототехніки?</p>
+    <input type="radio" id="q3a" name="q3" value="Ресурси">
+    <label class="option" for="q3a">Складність у підготовці та ресурсах</label>
 
-  <input type="radio" id="q3b" name="q3" value="Методична підтримка">
-  <label class="option" for="q3b">Недостатня методична підтримка</label>
+    <input type="radio" id="q3b" name="q3" value="Методична підтримка">
+    <label class="option" for="q3b">Недостатня методична підтримка</label>
 
-  <input type="radio" id="q3c" name="q3" value="Гра">
-  <label class="option" for="q3c">Впевненість, що це «гра», а не навчання</label>
+    <input type="radio" id="q3c" name="q3" value="Гра">
+    <label class="option" for="q3c">Впевненість, що це «гра», а не навчання</label>
 
-  <input type="radio" id="q3d" name="q3" value="Особисте небажання">
-  <label class="option" for="q3d">Особисте небажання змінювати стиль викладання</label>
+    <input type="radio" id="q3d" name="q3" value="Особисте небажання">
+    <label class="option" for="q3d">Особисте небажання змінювати стиль викладання</label>
 
-  <p>4. Як ви реагуєте на ідею інтеграції робототехніки з програмуванням та STEM-проєктами?</p>
-  <input type="radio" id="q4a" name="q4" value="Пріоритет">
-  <label class="option" for="q4a">Це моя пріоритетна мета — роблю все можливе</label>
+    <p>4. Як ви реагуєте на ідею інтеграції робототехніки з програмуванням та STEM-проєктами?</p>
+    <input type="radio" id="q4a" name="q4" value="Пріоритет">
+    <label class="option" for="q4a">Це моя пріоритетна мета — роблю все можливе</label>
 
-  <input type="radio" id="q4b" name="q4" value="Зацікавлений, обережно">
-  <label class="option" for="q4b">Зацікавлена/зацікавлений, але обережно</label>
+    <input type="radio" id="q4b" name="q4" value="Зацікавлений, обережно">
+    <label class="option" for="q4b">Зацікавлена/зацікавлений, але обережно</label>
 
-  <input type="radio" id="q4c" name="q4" value="Скептично">
-  <label class="option" for="q4c">Скептично ставлюся — сумнівна користь</label>
+    <input type="radio" id="q4c" name="q4" value="Скептично">
+    <label class="option" for="q4c">Скептично ставлюся — сумнівна користь</label>
 
-  <input type="radio" id="q4d" name="q4" value="Проти">
-  <label class="option" for="q4d">Категорично проти — вважаю зайвим</label>
+    <input type="radio" id="q4d" name="q4" value="Проти">
+    <label class="option" for="q4d">Категорично проти — вважаю зайвим</label>
 
-  <p>5. Який головний ваш мотив для роботи з робототехнікою?</p>
-  <input type="radio" id="q5a" name="q5" value="Мотивація учнів">
-  <label class="option" for="q5a">Підвищення мотивації та зацікавленості учнів</label>
+    <p>5. Який головний ваш мотив для роботи з робототехнікою?</p>
+    <input type="radio" id="q5a" name="q5" value="Мотивація учнів">
+    <label class="option" for="q5a">Підвищення мотивації та зацікавленості учнів</label>
 
-  <input type="radio" id="q5b" name="q5" value="Саморозвиток">
-  <label class="option" for="q5b">Розвиток власної компетентності та навичок</label>
+    <input type="radio" id="q5b" name="q5" value="Саморозвиток">
+    <label class="option" for="q5b">Розвиток власної компетентності та навичок</label>
 
-  <input type="radio" id="q5c" name="q5" value="Вимога програми">
-  <label class="option" for="q5c">Виконання вимог адміністрації чи програми</label>
+    <input type="radio" id="q5c" name="q5" value="Вимога програми">
+    <label class="option" for="q5c">Виконання вимог адміністрації чи програми</label>
 
-  <input type="radio" id="q5d" name="q5" value="Немає мотиву">
-  <label class="option" for="q5d">Немає мотиву — це не для мене</label>
+    <input type="radio" id="q5d" name="q5" value="Немає мотиву">
+    <label class="option" for="q5d">Немає мотиву — це не для мене</label>
 
-  <button type="submit">Відправити</button>
-</form>
+    <div class="btnRow">
+      <button id="submitBtn" type="submit">Відправити</button>
+      <button id="showBtn" type="button" style="display:none;">Показати результати</button>
+      <button id="resetBtn" type="button">Очистити вибір</button>
+    </div>
 
-<div id="results" style="max-width:700px;margin:auto;display:none;">
-  <h3>Статистика відповідей групи</h3>
-  <canvas id="chart1"></canvas>
-  <canvas id="chart2"></canvas>
-  <canvas id="chart3"></canvas>
-  <canvas id="chart4"></canvas>
-  <canvas id="chart5"></canvas>
-</div>
+    <div class="hint" id="statusText"></div>
+  </form>
 
-<script>
-const counts = { q1:{}, q2:{}, q3:{}, q4:{}, q5:{} };
+  <div id="resultsWrap">
+    <h3>Статистика відповідей групи</h3>
+    <canvas id="chart1"></canvas>
+    <canvas id="chart2"></canvas>
+    <canvas id="chart3"></canvas>
+    <canvas id="chart4"></canvas>
+    <canvas id="chart5"></canvas>
+  </div>
 
-function updateChart(chartId, dataCounts) {
-  const ctx = document.getElementById(chartId).getContext('2d');
-  const labels = Object.keys(dataCounts);
-  const data = Object.values(dataCounts);
-  if (ctx.chart) ctx.chart.destroy();
-  ctx.chart = new Chart(ctx, {
-    type: 'bar',
-    data: { labels, datasets:[{ label:'Вибори', data, backgroundColor:'#0077cc'}] },
-    options: { responsive:true, plugins:{legend:{display:false}} }
-  });
-}
+  <script>
+    // Локальна "групова" статистика: рахується в межах цієї вкладки браузера.
+    const counts = { q1:{}, q2:{}, q3:{}, q4:{}, q5:{} };
+    const charts = {}; // збереження екземплярів Chart.js
 
-document.getElementById('surveyForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  for(let i=1;i<=5;i++){
-    const name='q'+i;
-    const selected = document.querySelector(`input[name="${name}"]:checked`);
-    const val = selected ? selected.value : 'Не обрано';
-    counts[name][val] = (counts[name][val] || 0)+1;
-    updateChart('chart'+i, counts[name]);
-  }
-  document.getElementById('results').style.display='block';
-  window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
-});
-</script>
+    const form = document.getElementById('surveyForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const showBtn = document.getElementById('showBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultsWrap = document.getElementById('resultsWrap');
+    const statusText = document.getElementById('statusText');
 
+    function incCount(qName, value){
+      counts[qName][value] = (counts[qName][value] || 0) + 1;
+    }
+
+    function updateChart(canvasId, dataCounts){
+      const labels = Object.keys(dataCounts);
+      const data = Object.values(dataCounts);
+
+      const ctx = document.getElementById(canvasId).getContext('2d');
+
+      if (charts[canvasId]) charts[canvasId].destroy();
+
+      charts[canvasId] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Вибори',
+            data,
+            backgroundColor: '#0077cc'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    function renderAllCharts(){
+      for (let i = 1; i <= 5; i++){
+        const q = 'q' + i;
+        updateChart('chart' + i, counts[q]);
+      }
+    }
+
+    function clearSelection(){
+      form.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    }
+
+    function allAnswered(){
+      for (let i = 1; i <= 5; i++){
+        if (!form.querySelector(`input[name="q${i}"]:checked`)) return false;
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!allAnswered()){
+        statusText.textContent = 'Заповни всі 5 питань — інакше статистика буде кривою.';
+        return;
+      }
+
+      // збираємо відповіді
+      for (let i = 1; i <= 5; i++){
+        const q = 'q' + i;
+        const selected = form.querySelector(`input[name="${q}"]:checked`);
+        incCount(q, selected.value);
+      }
+
+      // підготовка графіків (але НЕ показуємо одразу)
+      renderAllCharts();
+
+      // показуємо кнопку "Показати результати"
+      showBtn.style.display = 'inline-block';
+      resultsWrap.style.display = 'none';
+
+      statusText.textContent = 'Відповідь зарахована. Якщо треба — натисни «Показати результати».';
+
+      // опціонально: заблокувати повторне голосування в цій вкладці
+      // submitBtn.disabled = true;
+
+      // очистити вибір для наступної людини
+      clearSelection();
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    showBtn.addEventListener('click', () => {
+      resultsWrap.style.display = 'block';
+      showBtn.style.display = 'none';
+      statusText.textContent = 'Ок. Ось зведення відповідей групи (в межах цієї вкладки).';
+      resultsWrap.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      clearSelection();
+      statusText.textContent = 'Вибір очищено.';
+    });
+  </script>
 </body>
 </html>
